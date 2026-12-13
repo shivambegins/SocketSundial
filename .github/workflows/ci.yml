@@ -1,0 +1,33 @@
+name: Test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test
+      - name: Check the offline dashboard in Chrome
+        if: matrix.node == 24
+        run: |
+          sed 's|</body>|<script defer src="browser-check.js"></script></body>|' index.html > .check.html
+          for width in 390 1280; do
+            google-chrome --headless --disable-gpu --window-size="$width,900" \
+              --user-data-dir="$RUNNER_TEMP/profile-$width" --virtual-time-budget=5000 \
+              --dump-dom "file://$GITHUB_WORKSPACE/.check.html" > "$RUNNER_TEMP/check.html"
+            grep -F 'data-test="passed"' "$RUNNER_TEMP/check.html" || {
+              grep 'data-test=' "$RUNNER_TEMP/check.html" || true
+              exit 1
+            }
+          done
