@@ -1,0 +1,6 @@
+# Captures may include cookies and message bodies
+*.har
+*.har.gz
+*report.json
+node_modules/
+.DS_Store

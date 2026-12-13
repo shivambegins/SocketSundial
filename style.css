@@ -1,0 +1,104 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1316;
+  --panel: #111e22;
+  --border: #293a3e;
+  --text: #eff6f0;
+  --muted: #a0b5b7;
+  --mint: #6de4be;
+  --amber: #ffc180;
+  --blue: #95bafa;
+  font: 15px/1.5 system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, p, h1, h2 { margin: 0 }
+.wrap { width: min(1120px, 92%); margin: auto }
+.bar, nav, .logo, .legend, .filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.bar { justify-content: space-between }
+header { border-bottom: 1px solid var(--border); padding: 19px 0 }
+.logo { color: var(--mint); letter-spacing: -.8px; font-size: 21px; font-weight: 720; gap: 9px }
+button, select {
+  font: 550 14px/1.35 system-ui, sans-serif;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid #35484d;
+  border-radius: 8px;
+  padding: 10px 15px;
+  cursor: pointer;
+  max-width: 100%;
+}
+button:hover:enabled, select:hover { border-color: var(--mint) }
+button:disabled { opacity: .55; cursor: default }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px }
+.primary { background: var(--mint); color: var(--bg); border-color: transparent }
+.primary:hover { background: #99fada }
+#demo { background: transparent; border-color: transparent; color: var(--muted) }
+.heading { margin: 34px 0 22px }
+.eyebrow, th {
+  font: 600 11px/1.5 ui-monospace, Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: var(--muted);
+}
+.eyebrow { color: var(--mint); margin-bottom: 5px }
+h1 { font-size: clamp(27px, 4vw, 38px); font-weight: 620; letter-spacing: -.045em; line-height: 1.2 }
+h2 { font-size: 17px; font-weight: 600; letter-spacing: -.4px }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
+.metrics button, .plot, .log {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  text-align: left;
+}
+.metrics button { padding: 19px 23px; min-width: 0; overflow-wrap: anywhere }
+.metrics button[aria-pressed=true] { border-color: var(--mint); background: #122d2a }
+.metrics button[aria-pressed=true] strong { color: var(--mint) }
+.metrics strong { display: block; font-size: clamp(26px, 3vw, 35px); font-weight: 580; letter-spacing: -1.2px; margin: 5px 0 }
+small, .caption, footer, #notice, label { color: var(--muted); font-size: 13px; font-weight: 450 }
+.plot { padding: 19px 23px 16px; margin: 14px 0 }
+.in, .receive { color: var(--mint) }
+.out, .send { color: var(--amber) }
+.legend { font-size: 13px; font-weight: 550; gap: 18px }
+canvas { display: block; width: 100%; height: 185px; margin: 12px 0 5px }
+#selection { color: var(--blue); font-weight: 540 }
+#notice:not(:empty), #error { color: var(--amber); margin: 18px 0 }
+.log { margin-top: 22px; overflow: hidden }
+.controls { padding: 18px 23px }
+label { display: flex; gap: 7px; align-items: center; cursor: pointer }
+input { accent-color: var(--mint); margin: 0; width: 16px; height: 16px }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; white-space: nowrap; text-align: right }
+th, td { padding: 10px 23px; border-block: 1px solid var(--border) }
+th { background: #0d191c; letter-spacing: 1px }
+td { font: 14px/1.4 ui-monospace, Consolas, monospace }
+:is(td, th):is(:first-child, :nth-child(3), :nth-child(4)) { text-align: left }
+td:first-child { color: var(--muted) }
+tr.focus { background: #182a33 }
+tbody tr:hover { background: #20363c }
+.paging { padding: 14px 23px }
+.paging button { padding: 7px 12px }
+footer { text-align: center; padding: 26px 0 36px }
+body.drag::after {
+  content: 'Drop your HAR to inspect it offline';
+  position: fixed; inset: 10px; display: grid; place-items: center;
+  padding: 20px; border: 2px dashed var(--mint); background: #0b1316f5;
+  color: var(--mint); font-size: 24px; pointer-events: none;
+}
+@media (max-width: 740px) {
+  header { padding: 14px 0 }
+  nav { gap: 5px }
+  button, select { font-size: 13px; padding: 9px }
+  .heading { margin: 22px 0 16px }
+  .metrics { grid-template-columns: 1fr; gap: 8px }
+  .metrics button { display: grid; align-items: center; padding: 10px 14px; grid-template-columns: 1fr auto }
+  .metrics strong { grid-column: 2; grid-row: 1 / 3; margin: 0; font-size: 22px }
+  .metrics small { grid-column: 1 }
+  .controls, .plot, .paging { padding: 14px }
+  .filters { gap: 10px; justify-content: space-between; width: 100% }
+  th, td { padding: 10px 12px }
+  .caption { gap: 4px }
+  .log { margin-top: 14px }
+}

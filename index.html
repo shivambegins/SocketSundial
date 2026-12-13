@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>SocketSundial · WebSocket timeline</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sundial.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="logo">
+        <svg width="35" height="35" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-dasharray="2 4.676" stroke-width="4"/>
+          <path d="M9 27L27 9 21 27Z" fill="currentColor"/>
+          <path d="M21 27L27 9 31 27Z" fill="#539e8b"/>
+        </svg>
+        SocketSundial
+      </div>
+      <nav aria-label="Capture">
+        <button id="demo">Load demo</button>
+        <button id="save">Export JSON <span aria-hidden="true">↓</span></button>
+        <button class="primary" id="open">Open HAR <span aria-hidden="true">↗</span></button>
+        <input id="file" type="file" accept=".har,.json" hidden>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to analyze a HAR locally.</noscript>
+    <p role="alert" id="error" hidden></p>
+    <div class="bar heading">
+      <div>
+        <div class="eyebrow" id="source">Demo capture</div>
+        <h1>WebSocket timeline</h1>
+      </div>
+      <select aria-label="WebSocket connection" id="socket"></select>
+    </div>
+    <section aria-label="Inspect a time range">
+      <div class="metrics">
+        <button data-metric="receiveGap" aria-pressed="true">
+          <span>Longest receive gap</span><strong>–</strong><small></small>
+        </button>
+        <button data-metric="quiet" aria-pressed="false">
+          <span>Longest gap either way</span><strong>–</strong><small></small>
+        </button>
+        <button data-metric="peak" aria-pressed="false">
+          <span>Busiest second</span><strong>–</strong><small></small>
+        </button>
+      </div>
+      <div class="plot">
+        <div class="bar">
+          <h2>Message activity</h2>
+          <div class="legend"><span class="in" id="received"></span><span class="out" id="sent"></span></div>
+        </div>
+        <canvas id="chart" role="img" aria-label="Messages over time"></canvas>
+        <div class="bar caption">
+          <p id="selection" aria-live="polite"></p>
+          <small>Bar height shows relative payload size</small>
+        </div>
+      </div>
+    </section>
+    <p id="notice" role="status"></p>
+    <section class="log" aria-label="Message details">
+      <div class="bar controls">
+        <div>
+          <h2 id="title">Messages</h2>
+          <small id="info"></small>
+        </div>
+        <div class="filters">
+          <label><input type="checkbox" id="range" checked> Highlight only</label>
+          <select id="direction" aria-label="Message direction">
+            <option value="all">Both directions</option>
+            <option value="receive">Received</option>
+            <option value="send">Sent</option>
+          </select>
+        </div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>#</th><th>Time</th><th>Direction</th><th>Kind</th><th>Bytes</th><th>Previous gap</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="bar paging">
+        <small id="count" aria-live="polite"></small>
+        <div><button id="prev">Previous</button> <button id="next">Next</button></div>
+      </div>
+    </section>
+    <footer>
+      <p>Drop a HAR anywhere or use Open HAR. Files stay on this device.</p>
+      <p>Export includes all sockets, relative times and sizes. Review before sharing.</p>
+    </footer>
+  </main>
+</body>
+</html>
