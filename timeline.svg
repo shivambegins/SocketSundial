@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 278" role="img" aria-labelledby="title desc">
+  <title id="title">SocketSundial demo timeline</title>
+  <desc id="desc">There are six sends between receives at 5.875 and 12 seconds. A burst of 36 messages follows.</desc>
+  <rect width="1100" height="278" rx="18" fill="#0b1316"/>
+  <g font-family="system-ui, sans-serif" font-size="16">
+    <g transform="translate(52 25)" fill="#6de4be">
+      <circle cx="15" cy="15" r="14" fill="none" stroke="#6de4be" stroke-width="3" stroke-dasharray="2 3.498"/>
+      <path d="M6 21 21 6 16 21Z"/><path d="M16 21 21 6 25 21Z" fill="#539e8b"/>
+    </g>
+    <text x="96" y="48" fill="#eff6f0" font-size="23" font-weight="bold">SocketSundial</text>
+    <text x="1050" y="46" text-anchor="end" font-size="14" letter-spacing="2" fill="#a0b5b7">DEMO  /  ENTRY 1</text>
+    <path d="M50 77V229 M300 77V229 M550 77V229 M800 77V229 M1050 77V229" stroke="#293a3e"/>
+    <rect x="343.75" y="73" width="306.25" height="156" fill="#18283b"/>
+    <path d="M343.75 83V73H650V83" stroke="#95bafa" stroke-width="2" fill="none"/>
+    <text x="497" y="110" fill="#b5d2ff" font-weight="bold" text-anchor="middle">6.125 s between receives</text>
+    <text x="497" y="205" fill="#ffc180" text-anchor="middle">6 sends during the pause</text>
+    <path d="M50 156H1050" stroke="#58707a"/>
+    <path stroke="#6de4be" stroke-width="3" d="M56.25 151v-27 M62.5 151v-40 M68.75 151v-54 M81.25 151v-27 M87.5 151v-41 M93.75 151v-55 M106.25 151v-27 M112.5 151v-41 M118.75 151v-55 M131.25 151v-28 M137.5 151v-42 M143.75 151v-55 M156.25 151v-28 M162.5 151v-42 M168.75 151v-56 M181.25 151v-28 M187.5 151v-42 M193.75 151v-56 M206.25 151v-29 M212.5 151v-43 M218.75 151v-57 M231.25 151v-29 M237.5 151v-43 M243.75 151v-57 M256.25 151v-30 M262.5 151v-43 M268.75 151v-57 M281.25 151v-30 M287.5 151v-44 M293.75 151v-58 M306.25 151v-30 M312.5 151v-44 M318.75 151v-58 M331.25 151v-31 M337.5 151v-45 M343.75 151v-58 M650 151v-19 M651.25 151v-20 M652.5 151v-21 M653.75 151v-22 M655 151v-23 M656.25 151v-24 M657.5 151v-26 M658.75 151v-27 M660 151v-28 M661.25 151v-29 M662.5 151v-30 M663.75 151v-31 M665 151v-32 M666.25 151v-33 M667.5 151v-34 M668.75 151v-35 M670 151v-37 M671.25 151v-38 M672.5 151v-39 M673.75 151v-40 M675 151v-41 M676.25 151v-42 M677.5 151v-43 M678.75 151v-44 M680 151v-45 M681.25 151v-47 M682.5 151v-48 M683.75 151v-49 M685 151v-50 M686.25 151v-51 M687.5 151v-52 M688.75 151v-53 M690 151v-54 M691.25 151v-55 M692.5 151v-56 M693.75 151v-58 M708.75 151v-20 M717.5 151v-27 M735 151v-40 M743.75 151v-47 M761.25 151v-22 M770 151v-29 M787.5 151v-42 M796.25 151v-49 M813.75 151v-24 M822.5 151v-30 M840 151v-44 M848.75 151v-50 M866.25 151v-25 M875 151v-32 M892.5 151v-45 M901.25 151v-52 M918.75 151v-27 M927.5 151v-34 M945 151v-47 M953.75 151v-15 M971.25 151v-29 M980 151v-35 M997.5 151v-49 M1006.25 151v-17 M1023.75 151v-30 M1032.5 151v-37"/>
+    <path stroke="#ffc180" stroke-width="3" d="M50 161v13 M75 161v13 M100 161v13 M125 161v14 M150 161v14 M175 161v15 M200 161v15 M225 161v15 M250 161v16 M275 161v16 M300 161v16 M325 161v17 M350 161v10 M400 161v10 M450 161v10 M500 161v10 M550 161v10 M600 161v10 M700 161v14 M726.25 161v34 M752.5 161v15 M778.75 161v35 M805 161v17 M831.25 161v37 M857.5 161v19 M883.75 161v39 M910 161v20 M936.25 161v40 M962.5 161v22 M988.75 161v42 M1015 161v24 M1041.25 161v44"/>
+    <g fill="#a0b5b7" text-anchor="middle" font-family="monospace">
+      <text x="50" y="255">0 s</text><text x="300" y="255">5 s</text><text x="550" y="255">10 s</text>
+      <text x="800" y="255">15 s</text><text x="1050" y="255">20 s</text>
+    </g>
+  </g>
+</svg>
